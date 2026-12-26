@@ -1,0 +1,21 @@
+---
+title: "Practice Problems"
+sidebar: false
+---
+
+
+Solve practice problems (PP) throughout the unit as we cover the corresponding topics in class. These problems reinforce the concepts discussed in the lecture notes, handouts, and course resources. Before attempting the homework assignments and preparing for exams, make sure you have completed and reviewed all practice problems from the unit.
+
+You don't need to submit the PP. Once posted, the solutions will be available on Canvas (Files). 
+
+- [Unit 02:Descriptive PP](practice/unit02-pp.pdf)
+- [Unit 03:Probability PP](practice/Unit 03-PP.pdf)
+- [Unit 04:Discrete PP](practice/Unit04-PP.pdf)
+- [Unit 05:Continuous PP](practice/Unit05-PP.pdf)
+- [Unit A:Joint Distribution PP](practice/UnitA-PP.pdf)
+- [Unit 6: Normal Distribution & CTL](practice/Unit-PP-06.pdf)
+- [Unit 7: Confidence Interval](practice/Unit 07-PP.pdf)
+- [Unit 8: Hypthesis Testing](practice/Unit-08-PP.pdf)
+- [Unit 9: Linear Regression](practice/Unit09_PP.pdf)
+
+

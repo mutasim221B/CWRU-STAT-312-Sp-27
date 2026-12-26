@@ -1,0 +1,21 @@
+---
+title: "HW Assignments"
+sidebar: false
+---
+
+
+Please review the [STAT 312 HW Assignment & Quiz policies ](https://docs.google.com/document/d/10uit5Ei_a8cuqM8pVsNkqBOny6KRLkjTkLocBhI7nFA/edit?usp=sharing) document before proceeding!
+
+
+
+**HW Assignments are due at 11:59 pm on Canvas in the due date**
+
+**...due at 11:59 pm Central on Moodle!**
+
+- [HW Assignment 1](assignments/HW-01.pdf), due 9/04
+- [HW Assignment 2](assignments/HW-02.pdf), due 9/18
+- [HW Assignment 3](assignments/HW-03.pdf), due 9/25
+- [HW Assignment 4](assignments/HW-04.pdf), due 10/16
+- [HW Assignment 5](assignments/HW-05.pdf), due 10/30
+- [HW Assignment 6](assignments/HW-06.pdf), due 11/06
+- [HW Assignment 7](assignments/HW-07.pdf), due 12/04

@@ -1,0 +1,101 @@
+---
+title: "Unit 07: Confidence Interval"
+subtitle: "Instructor: Dr. Md Mutasim Billah"
+
+format:
+  html:
+    embed-resources: true
+    toc: true
+
+  pptx:
+    slide-level: 2
+    reference-doc: ../master-cwru.pptx
+    
+format-links: false
+---
+
+
+```{r setup}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE, 
+  warning = FALSE,
+  message = FALSE,
+  error = TRUE,
+  fig.height = 2.75, 
+  fig.width = 4.25,
+  fig.env = 'figure',
+  fig.pos = 'h',
+  fig.align = 'center')
+```
+
+
+# Resources
+
+
+## Handouts {-}
+
+::: {.incremental}
+
+- Download the [Unit 07 Handout: Confidence Interval](/handout/Unit-07-CI.pdf) before class and bring it with you.
+
+
+- I will continue to post additional handouts as we progress through the course. Please watch for **Canvas Announcements** when a new handout becomes available.
+
+- It is very important that you **bring the appropriate handout to class regularly**, either as a printed copy or on your writing device.
+
+:::
+
+
+
+## Lecture Notes {-}
+
+::: {.incremental}
+
+- Download the [Lecture Notes Unit 07: Confidence Interval](/handout/Unit-07-Confidence-Intervals.pdf) -- review the covered topics thoroughly after class. These lecture notes provide a more detailed and elaborated version of the material covered during class.
+
+- For units where Lecture Notes are provided, they should serve as one of your core course resources. Together with your Class Notes, handouts, practice problems, and activity materials available on the course website, they provide a comprehensive foundation for preparing for quizzes, homework assignments, and exams.
+
+- You do not need to print the lecture notes or bring a printed copy to class. Save the printing money and buy yourself a treat instead! :)
+
+-When lecture notes are available, please follow this order when studying:
+
+  - Class Notes/Handouts: Your primary resource. These reflect exactly what we discuss, emphasize, and use in class.
+
+  - Lecture Notes/Activities in course website: Your main supplementary (required) resource. Use these for additional explanations, details, examples, and review after class.
+
+  - Textbook: Use it when you would like to deepen your understanding or go through some additional (optional) resource.
+
+Always prioritize the Class Notes (+Handouts) if you notice any difference in notation, terminology, approach, or emphasis between the Class Notes and the Lecture Notes. Occasionally, I may present a concept or use notation slightly differently in class. I will also do my best to point out any important discrepancies as we move through the semester.
+
+
+
+:::
+
+
+## Practice Problems {-}
+
+::: {.incremental}
+
+- **Practice Problems (PP)** are essential for strengthening your understanding, building confidence, and exploring the concepts covered in class.
+
+- The **Unit 07 Practice Problems** are available in Practice Problems tab of the course website.
+
+- Complete the relevant Practice Problems as we progress through the unit.
+
+- Make sure you have completed and reviewed the Practice Problems **before attempting the corresponding HW assignment**.
+
+:::
+
+
+## Confidence Interval Simulation Applet {-}
+
+::: {.incremental}
+
+- Explore confidence intervals using the [**Confidence Interval Simulation Applet**](https://www.rossmanchance.com/applets/2021/confsim/ConfSim.html).
+
+- Pay attention to which intervals **capture the true population parameter** and which do not.
+
+- What happens to the interval when you increae or decrease the sample size?
+
+:::

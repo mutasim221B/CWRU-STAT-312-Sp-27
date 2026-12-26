@@ -1,0 +1,82 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+    - "!activity_templates/"
+    - "!assignments/"
+    - "!working/"
+  post-render: "cp -r activities docs/activity_templates" # adds activity qmd as downloadable template
+  resources:
+    - "data/*.csv"
+    # - "activity_templates/*.qmd"
+    - "assignments/*.qmd"
+    - "practice/**"
+    - "handout/**"
+    - .nojekyll
+
+website:
+  title: "STAT 312"
+  site-url: https://mutasim221B.github.io/CWRU-STAT-312-Sp-27/
+  repo-url:  https://github.com/mutasim221b/CWRU-STAT-312-Sp-27
+  favicon: STAT-312.png
+  navbar:
+    background: primary
+    search: true
+    left:
+      - file: index.qmd
+        text: "Home"
+      - file: syllabus.qmd
+        text: "Syllabus"
+      - file: schedule.qmd
+        text: "Schedule"
+      - sidebar:activities
+      - file: pp.qmd
+        text: "Practice Problems"
+      - file: assignments.qmd
+        text: "HW Assignment"
+      - file: R_Resources.qmd
+        text: "R Resources"
+
+  sidebar:
+    - id: activities
+      title: "Activities"
+      contents:
+          - "activities/Exam-3.qmd"
+          - "activities/Unit-09-Linear-Regression.qmd"
+          - "activities/Exam2.qmd"
+          - "activities/Unit-C-Two-Sample Inference.qmd"
+          - "activities/Unit-R.D-Hypothesis-in-R.qmd"
+          - "activities/Unit-R.C-Confidence-in-R.qmd"
+          - "activities/Unit-R.B-Normal-CTL-in-R.qmd"
+          - "activities/Unit-08-Hypothesis.qmd"
+          - "activities/Unit-07-Confidence-Interval.qmd"
+          - "activities/Unit-B-Point-Estimate.qmd"
+          - "activities/Unit-06-Normal-CTL.qmd"
+          - "activities/Exam1.qmd"
+          - "activities/Unit-A-Joint.qmd"
+          - "activities/Unit-04-Discrete.qmd"
+          - "activities/Unit-03-Probability.qmd"
+          - "activities/Unit-R.A-Intro-R.qmd"
+          - "activities/Unit-01-02A-Intro-Descriptive.qmd"
+
+
+
+
+
+  
+  page-footer:
+    left: |
+      &copy; Md Mutasim Billah, 2027<br>
+      All content licensed under ![](https://static.thenounproject.com/png/70967-200.png){height=20px} ([CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/))
+    right: |
+      Site built with [Quarto](https://quarto.org/)
+
+format:
+  html:
+    theme: sandstone
+    # css: styles.css
+    toc: true      
+    code-overflow: wrap
+
+editor: source

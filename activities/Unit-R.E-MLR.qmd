@@ -1,0 +1,423 @@
+---
+title: "Unit R.E: Multiple Linear Regression"
+subtitle: "Instructor: Dr. Md Mutasim Billah"
+
+format:
+  html:
+    embed-resources: true
+    toc: true
+
+  pptx:
+    slide-level: 2
+    reference-doc: ../master-cwru.pptx
+    
+format-links: false
+---
+
+
+```{r setup}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE, 
+  warning = FALSE,
+  message = FALSE,
+  error = TRUE,
+  fig.height = 2.75, 
+  fig.width = 4.25,
+  fig.env = 'figure',
+  fig.pos = 'h',
+  fig.align = 'center')
+```
+
+
+You can download the .qmd file for this activity [here](../activity_templates//Unit-R.E-MLR.qmd).
+
+
+
+# Multiple Linear Regression in R
+
+## The height data
+
+We will reproduce the analysis from the lecture slides using `heightfile.txt`.
+There are 30 observations and five numerical variables:
+
+- `height`: the response, height in inches.
+- `mom` and `dad`: mother's and father's heights in inches.
+- `car` and `sbp`: the two additional predictors from the lecture example.
+
+The file does not include a data dictionary for `car` and `sbp`; we retain their original labels and values.
+
+Save `heightfile.txt` in the **same folder as this `.qmd` file**. If you store it elsewhere, change `data_path` below. No additional R packages are required.
+
+## Import and check the data
+
+```{r height-import}
+# Change this path if the data are in another folder.
+data_path <-  "../handout/heightfile.txt"
+height_data <- read.table(data_path, header = TRUE)
+
+required_columns <- c("height", "mom", "dad", "car", "sbp")
+stopifnot(all(required_columns %in% names(height_data)))
+stopifnot(all(vapply(height_data[required_columns], is.numeric, logical(1))))
+stopifnot(!anyNA(height_data[required_columns]))
+
+head(height_data)
+dim(height_data)
+colSums(is.na(height_data))
+```
+
+The file contains 30 complete observations. Both models below use these same observations.
+
+## Scatterplots: height versus parental heights
+
+```{r height-scatter-parents}
+#| fig-width: 8
+#| fig-height: 3.4
+#| out-width: "100%"
+local({
+  old_par <- par(mfrow = c(1, 2), mar = c(4, 4, 1, 1))
+  on.exit(par(old_par))
+  plot(height ~ mom, data = height_data, pch = 1,
+       xlab = "Mother's height (inches)", ylab = "Height (inches)")
+  plot(height ~ dad, data = height_data, pch = 1,
+       xlab = "Father's height (inches)", ylab = "Height (inches)")
+})
+```
+
+The positive association is more visually pronounced for `dad`. These are **marginal relationships**: each plot considers one predictor without adjusting for the others.
+
+## Scatterplots: height versus the other predictors
+
+```{r height-scatter-other}
+#| fig-width: 8
+#| fig-height: 3.4
+#| out-width: "100%"
+local({
+  old_par <- par(mfrow = c(1, 2), mar = c(4, 4, 1, 1))
+  on.exit(par(old_par))
+  plot(height ~ car, data = height_data, pch = 1,
+       xlab = "car", ylab = "Height (inches)")
+  plot(height ~ sbp, data = height_data, pch = 1,
+       xlab = "sbp", ylab = "Height (inches)")
+})
+```
+
+Neither plot shows a clear linear association comparable to the plot for `dad`.
+
+## The full model
+
+The population model is
+
+$$
+Y_i = \beta_0 + \beta_1\mathrm{mom}_i + \beta_2\mathrm{dad}_i
+      + \beta_3\mathrm{car}_i + \beta_4\mathrm{sbp}_i + \varepsilon_i.
+$$
+
+For the usual exact $t$ and $F$ tests, assume independent, normally distributed errors with mean zero and common variance $\sigma^2$, conditional on the predictors. The mean relationship should be correctly specified and the model matrix must have full column rank.
+
+```{r height-full-model}
+full_model <- lm(height ~ mom + dad + car + sbp, data = height_data)
+full_summary <- summary(full_model)
+```
+
+## Full-model R output
+
+```{r height-full-output}
+summary(full_model)
+```
+
+## The fitted equation
+
+$$
+\widehat{Y} = 6.913 + 0.3414\mathrm{mom} + 0.5608\mathrm{dad}
++ 0.000002725\mathrm{car} + 0.005811\mathrm{sbp}.
+$$
+
+```{r height-full-coefficients}
+coef(full_model)
+```
+
+Holding the other predictors fixed, a one-inch increase in mother's height is associated with an estimated **0.3414-inch increase in mean height**. The corresponding estimated increase for father's height is **0.5608 inches**.
+
+These are associations, not evidence of causation. The intercept refers to all predictors being zero, well outside the observed data, so it has little practical interpretation here.
+
+## Individual coefficient tests
+
+For each predictor, test
+
+$$
+H_0:\beta_j=0 \qquad\text{versus}\qquad H_a:\beta_j\ne0.
+$$
+
+The test statistic is
+
+$$
+t=\frac{\widehat\beta_j}{\operatorname{SE}(\widehat\beta_j)},
+\qquad \mathrm{df}=n-k-1=30-4-1=25.
+$$
+
+```{r height-coefficient-tests}
+coef(full_summary)
+
+# Reproduce the two-sided p-values using pt().
+t_values <- coef(full_summary)[, "t value"]
+2 * pt(abs(t_values), df = df.residual(full_model), lower.tail = FALSE)
+```
+
+## Interpret the individual tests
+
+At $\alpha=0.05$:
+
+- `mom`: $p\approx0.002725$; reject its null hypothesis.
+- `dad`: $p\approx4.57\times10^{-9}$; reject its null hypothesis.
+- `car`: $p\approx0.5034$; fail to reject its null hypothesis.
+- `sbp`: $p\approx0.7745$; fail to reject its null hypothesis.
+
+Each test assesses a predictor **after adjusting for all other predictors in the model**. A large p-value does not prove that its population coefficient is zero.
+
+## Overall significance and explained variation
+
+The overall test is
+
+$$
+H_0:\beta_1=\beta_2=\beta_3=\beta_4=0
+\quad\text{versus}\quad
+H_a:\text{at least one slope is nonzero}.
+$$
+
+```{r height-full-overall}
+f_values <- full_summary$fstatistic
+c(F = unname(f_values[1]),
+  numerator_df = unname(f_values[2]),
+  denominator_df = unname(f_values[3]),
+  p_value = pf(f_values[1], f_values[2], f_values[3],
+               lower.tail = FALSE))
+c(R_squared = full_summary$r.squared,
+  adjusted_R_squared = full_summary$adj.r.squared)
+```
+
+$F(4,25)\approx26.45$ with $p\approx1.155\times10^{-8}$, so reject $H_0$.
+The full model explains approximately **80.89% of the observed variation in height**. This does not mean that every predictor is significant.
+
+## Full-model residuals versus parental heights
+
+```{r height-full-residuals-parents}
+#| fig-width: 8
+#| fig-height: 3.4
+#| out-width: "100%"
+local({
+  old_par <- par(mfrow = c(1, 2), mar = c(4, 4, 1, 1))
+  on.exit(par(old_par))
+  for (variable in c("dad", "mom")) {
+    plot(height_data[[variable]], resid(full_model), pch = 1,
+         xlab = variable, ylab = "Full-model residual (inches)")
+    abline(h = 0, col = "gray40")
+  }
+})
+```
+
+## Full-model residuals versus other predictors
+
+```{r height-full-residuals-other}
+#| fig-width: 8
+#| fig-height: 3.4
+#| out-width: "100%"
+local({
+  old_par <- par(mfrow = c(1, 2), mar = c(4, 4, 1, 1))
+  on.exit(par(old_par))
+  for (variable in c("car", "sbp")) {
+    plot(height_data[[variable]], resid(full_model), pch = 1,
+         xlab = variable, ylab = "Full-model residual (inches)")
+    abline(h = 0, col = "gray40")
+  }
+})
+```
+
+Look for curvature, changing vertical spread, and unusual observations. A lack of an obvious pattern supports the model but does not prove its assumptions. Independence also requires information about how the data were collected.
+
+## A simplified model
+
+Following the lecture, consider retaining only parental heights:
+
+$$
+Y_i=\beta_0+\beta_1\mathrm{mom}_i+\beta_2\mathrm{dad}_i+\varepsilon_i.
+$$
+
+```{r height-reduced-model}
+reduced_model <- lm(height ~ mom + dad, data = height_data)
+reduced_summary <- summary(reduced_model)
+summary(reduced_model)
+```
+
+## Interpret the simplified model
+
+$$
+\widehat{Y}=8.15160+0.35002\mathrm{mom}+0.54764\mathrm{dad}.
+$$
+
+- Holding father's height fixed, a one-inch increase in mother's height is associated with an estimated **0.35002-inch increase in mean height**.
+- Holding mother's height fixed, a one-inch increase in father's height is associated with an estimated **0.54764-inch increase in mean height**.
+- Both slopes are significant at $\alpha=0.05$.
+- $R^2\approx0.8044$: approximately **80.44%** of the observed variation is explained.
+
+This is an illustrative simplification. Subject-matter knowledge and predictive validation should also guide model choice.
+
+## Simplified-model residual plots
+
+```{r height-reduced-residuals}
+#| fig-width: 8
+#| fig-height: 3.4
+#| out-width: "100%"
+local({
+  old_par <- par(mfrow = c(1, 2), mar = c(4, 4, 1, 1))
+  on.exit(par(old_par))
+  for (variable in c("mom", "dad")) {
+    plot(height_data[[variable]], resid(reduced_model), pch = 1,
+         xlab = variable, ylab = "Simplified-model residual (inches)")
+    abline(h = 0, col = "gray40")
+  }
+})
+```
+
+## Compare the two models
+
+```{r height-model-comparison}
+comparison <- data.frame(
+  Model = c("Full", "Simplified"),
+  Predictors = c(4, 2),
+  R_squared = c(full_summary$r.squared, reduced_summary$r.squared),
+  Adjusted_R_squared = c(full_summary$adj.r.squared,
+                         reduced_summary$adj.r.squared),
+  Residual_SE = c(sigma(full_model), sigma(reduced_model))
+)
+knitr::kable(comparison, digits = 4)
+```
+
+$R^2$ decreases only slightly, from 0.8089 to 0.8044, while adjusted $R^2$ increases from 0.7783 to 0.7899. Coefficients change because each model adjusts for a different set of predictors.
+
+## Why not choose the largest R-squared?
+
+For nested ordinary least-squares models with an intercept fitted to the same observations,
+
+$$
+R^2=1-\frac{\mathrm{SSE}}{\mathrm{SS}_{\mathrm{total}}}.
+$$
+
+Adding predictors cannot increase SSE, so $R^2$ **cannot decrease**. It can stay unchanged; it need not increase strictly.
+
+A saturated model with $n$ linearly independent columns, including the intercept, fits the data exactly and has $R^2=1$ when the response varies. It has zero residual degrees of freedom, so the usual error-variance estimate and $t$ and $F$ tests are unavailable.
+
+## Overall ANOVA formulas
+
+For $k$ predictors, an intercept, and $n$ observations:
+
+| Source | Degrees of freedom | Sum of squares | Mean square |
+|:--|:--:|:--:|:--:|
+| Regression | $k$ | $\mathrm{SSR}$ | $\mathrm{SSR}/k$ |
+| Error | $n-k-1$ | $\mathrm{SSE}$ | $\mathrm{SSE}/(n-k-1)$ |
+| Total | $n-1$ | $\mathrm{SS}_{\mathrm{total}}$ | |
+
+$$
+\mathrm{SS}_{\mathrm{total}}=\mathrm{SSR}+\mathrm{SSE},
+\qquad F=\frac{\mathrm{MSR}}{\mathrm{MSE}}.
+$$
+
+The overall $F$ test assesses whether all slopes are zero simultaneously.
+
+## Compute the overall ANOVA table
+
+```{r height-overall-anova}
+overall_anova <- function(model) {
+  y <- model.response(model.frame(model))
+  n <- length(y)
+  k <- model$rank - 1
+  sst <- sum((y - mean(y))^2)
+  sse <- sum(resid(model)^2)
+  ssr <- sst - sse
+  mse <- sse / df.residual(model)
+  f_stat <- (ssr / k) / mse
+  data.frame(
+    Source = c("Regression", "Error", "Total"),
+    df = c(k, df.residual(model), n - 1),
+    SS = c(ssr, sse, sst),
+    MS = c(ssr / k, mse, NA),
+    F = c(f_stat, NA, NA),
+    p_value = c(pf(f_stat, k, df.residual(model),
+                  lower.tail = FALSE), NA, NA))
+}
+overall_anova(full_model)
+```
+
+## Sequential ANOVA: full model
+
+```{r height-full-sequential-anova}
+anova(full_model)
+```
+
+This reproduces the lecture's ANOVA table. For a single `lm` object, `anova()` gives **sequential (Type I) sums of squares** in formula order: `mom`, `dad`, `car`, then `sbp`.
+
+Each row measures the added reduction in SSE after the preceding predictors, using the full model's MSE as denominator. The rows can change when predictor order changes. They are generally **not** the same tests as the coefficient tests in `summary(full_model)`.
+
+## Sequential ANOVA: simplified model
+
+```{r height-reduced-sequential-anova}
+anova(reduced_model)
+```
+
+Here `mom` enters first and `dad` second. The sequential test for `mom` does not adjust for `dad` in its numerator, whereas its coefficient test does. The last predictor's sequential test agrees with its partial test.
+
+## Partial tests: adjusting for all other predictors
+
+```{r height-partial-tests}
+drop1(full_model, test = "F")
+```
+
+`drop1()` compares the full model with models that omit one term at a time. For these single-coefficient terms,
+
+$$
+F_{1,n-k-1}=t_{n-k-1}^{\,2},
+$$
+
+and the partial $F$ test gives the same p-value as the corresponding two-sided coefficient $t$ test.
+
+```{r height-partial-equivalence}
+coef(full_summary)[-1, "t value"]^2
+```
+
+## Can car and sbp be removed together?
+
+Test
+
+$$
+H_0:\beta_{\mathrm{car}}=\beta_{\mathrm{sbp}}=0
+\quad\text{versus}\quad
+H_a:\text{at least one is nonzero},
+$$
+
+while retaining `mom` and `dad` in both models.
+
+```{r height-nested-model-test}
+anova(reduced_model, full_model)
+```
+
+The partial test gives $F(2,25)\approx0.2926$ and $p\approx0.7488$. At $\alpha=0.05$, we fail to reject $H_0$. These data do not provide evidence that `car` and `sbp` jointly improve the linear mean model after accounting for parental heights.
+
+## Additional model checks
+
+```{r height-reduced-diagnostics}
+#| fig-width: 8
+#| fig-height: 3.4
+#| out-width: "100%"
+local({
+  old_par <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+  on.exit(par(old_par))
+  plot(fitted(reduced_model), resid(reduced_model), pch = 1,
+       xlab = "Fitted height (inches)", ylab = "Residual (inches)",
+       main = "Residuals versus fitted")
+  abline(h = 0, col = "gray40")
+  qqnorm(resid(reduced_model), pch = 1, main = "Normal Q-Q plot")
+  qqline(resid(reduced_model), col = "steelblue", lwd = 2)
+})
+```
+
+Look for roughly constant residual spread and no systematic curvature in the first plot, and approximate alignment with the reference line in the Q-Q plot. With only 30 observations, interpret diagnostic plots cautiously.

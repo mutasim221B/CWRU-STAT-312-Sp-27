@@ -1,0 +1,1705 @@
+---
+title: "Unit R.D: Hypothesis Testing in R"
+subtitle: "Instructor: Dr. Md Mutasim Billah"
+format: 
+  html:
+    embed-resources: true
+    toc: true
+---
+
+
+
+
+```{r setup}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE, 
+  warning = FALSE,
+  message = FALSE,
+  error = TRUE,
+  fig.height = 2.75, 
+  fig.width = 4.25,
+  fig.env = 'figure',
+  fig.pos = 'h',
+  fig.align = 'center')
+```
+
+
+
+
+You can download the .qmd file for this activity [here](../activity_templates/Unit-R.D-Hypothesis-in-R.qmd).
+
+
+
+In this unit, we will learn how to conduct hypothesis tests using R.
+
+Previously, we used printed Z-, t-, and chi-square tables to find critical values and place bounds on p-values. R allows us to calculate these quantities directly.
+
+
+## Important R Functions
+
+The following base R functions will be useful:
+
+- `pnorm()` computes probabilities under a Normal distribution.
+- `qnorm()` finds Normal critical values.
+- `pt()` computes probabilities under a t-distribution.
+- `qt()` finds t critical values.
+- `pchisq()` computes probabilities under a chi-square distribution.
+- `qchisq()` finds chi-square critical values.
+- `sqrt()` calculates square roots.
+- `abs()` calculates absolute values.
+
+**Remember:**
+
+Functions beginning with `p` calculate probabilities, while functions beginning with `q` calculate critical values or percentiles.
+
+For example:
+
+```{r}
+# P(Z < 1.96)
+pnorm(1.96)
+
+# P(Z > 1.96)
+pnorm(1.96, lower.tail = FALSE)
+
+# Find z such that P(Z < z) = 0.975
+qnorm(0.975)
+```
+
+---
+
+
+
+# Examples
+
+
+## Example 2: Purchasing Shipments of Iron Ore Pellets
+
+A company purchases shipments of iron ore pellets.
+
+Let
+
+$$
+\mu=\text{population mean shipment weight}.
+$$
+
+The supplier claims that the average shipment weighs 80 pounds.
+
+We suspect that the shipments may be underweight.
+
+The population standard deviation is known:
+
+$$
+\sigma=10\text{ pounds}.
+$$
+
+### Step 1: State the hypotheses
+
+Since we suspect that the average shipment weight is less than 80 pounds, we use a left-tailed test:
+
+$$
+H_0:\mu=80
+$$
+
+versus
+
+$$
+H_a:\mu<80.
+$$
+
+Suppose we randomly select
+
+$$
+n=30
+$$
+
+shipments and obtain a sample mean of
+
+$$
+\overline{x}=76.
+$$
+
+We use
+
+$$
+\alpha=0.05.
+$$
+
+### Step 2: Calculate the Z-test statistic
+
+Since $\sigma$ is known, we use
+
+$$
+Z=\frac{\overline{X}-\mu_0}{\sigma/\sqrt{n}}.
+$$
+
+Under $H_0$, the sampling distribution is approximately standard Normal, assuming the observations are independent and the normal approximation is appropriate.
+
+Enter the values into R.
+
+```{r}
+# Given information
+
+mu0_iron <- 80
+sigma_iron <- 10
+n_iron <- 30
+xbar_iron <- 76
+
+alpha_iron <- 0.05
+
+# Calculate the standard error
+SE_iron <- sigma_iron / sqrt(n_iron)
+
+# Calculate the Z-test statistic
+z_iron <- (xbar_iron - mu0_iron) / SE_iron
+
+z_iron
+```
+
+We obtain approximately
+
+$$
+\boxed{z=-2.191}.
+$$
+
+### Step 3: Find the rejection region
+
+For a left-tailed test,
+
+$$
+\text{Reject }H_0\text{ if }Z<z_\alpha.
+$$
+
+With $\alpha=0.05$,
+
+$$
+z_\alpha=-1.645.
+$$
+
+Using R:
+
+```{r}
+# Critical value for a left-tailed test
+
+z_critical_iron <- qnorm(alpha_iron)
+
+z_critical_iron
+```
+
+The rejection region is
+
+$$
+\boxed{Z<-1.645}.
+$$
+
+### Step 4: Make the decision using the rejection region
+
+Our observed statistic is
+
+$$
+z=-2.191.
+$$
+
+Since
+
+$$
+-2.191<-1.645,
+$$
+
+we reject $H_0$.
+
+We can ask R to make this comparison directly:
+
+```{r}
+# Does the observed test statistic fall
+# inside the rejection region?
+
+z_iron < z_critical_iron
+```
+
+R returns `TRUE`.
+
+Therefore, we reject $H_0$ at the 5% significance level.
+
+### Step 5: Calculate the p-value
+
+For a left-tailed test, the p-value is
+
+$$
+P(Z\le z_{\text{observed}}).
+$$
+
+Use `pnorm()`.
+
+```{r}
+# Left-tailed p-value
+
+pvalue_iron <- pnorm(z_iron)
+
+pvalue_iron
+```
+
+The p-value is approximately
+
+$$
+\boxed{p=0.0142}.
+$$
+
+Since
+
+$$
+0.0142<0.05,
+$$
+
+we reject $H_0$.
+
+Check in R:
+
+```{r}
+pvalue_iron < alpha_iron
+```
+
+### Conclusion
+
+At the 5% significance level, there is sufficient statistical evidence that the population mean shipment weight is less than 80 pounds.
+
+This supports the concern that the shipments may be underweight.
+
+### Optional: Visualize the rejection region
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+
+curve(
+  dnorm(x),
+  from = -4,
+  to = 4,
+  lwd = 2,
+  xlab = "Z",
+  ylab = "Density",
+  main = "Left-Tailed Z-Test: Iron Ore Shipments"
+)
+
+# Shade the rejection region
+x_reject <- seq(-4, z_critical_iron, length.out = 300)
+
+polygon(
+  c(-4, x_reject, z_critical_iron),
+  c(0, dnorm(x_reject), 0),
+  col = "lightblue",
+  border = NA
+)
+
+# Critical value
+abline(
+  v = z_critical_iron,
+  col = "blue",
+  lwd = 2,
+  lty = 2
+)
+
+# Observed test statistic
+abline(
+  v = z_iron,
+  col = "red",
+  lwd = 2
+)
+
+legend(
+  "topright",
+  legend = c("Critical value", "Observed Z"),
+  col = c("blue", "red"),
+  lty = c(2, 1),
+  lwd = 2,
+  bty = "n"
+)
+```
+
+---
+
+
+
+## Classroom Example A: Two-Tailed Z-Test
+
+Suppose
+
+$$
+H_0:\mu=50
+$$
+
+versus
+
+$$
+H_a:\mu\ne50.
+$$
+
+We are given
+
+$$
+\alpha=0.01,\quad
+\overline{x}=53,\quad
+n=64,\quad
+\sigma=16.
+$$
+
+Since the population standard deviation is known, we use the Z-test.
+
+### Step 1: Calculate the Z-test statistic
+
+$$
+Z=\frac{\overline{X}-\mu_0}{\sigma/\sqrt{n}}.
+$$
+
+```{r}
+mu0_A <- 50
+xbar_A <- 53
+n_A <- 64
+sigma_A <- 16
+
+alpha_A <- 0.01
+
+z_A <- (xbar_A - mu0_A) /
+  (sigma_A / sqrt(n_A))
+
+z_A
+```
+
+We obtain
+
+$$
+\boxed{z=1.50}.
+$$
+
+### Step 2: Find the rejection region
+
+Since this is a two-tailed test with $\alpha=0.01$, each tail contains probability 0.005.
+
+The critical value is
+
+$$
+z_{\alpha/2}=2.576.
+$$
+
+Use R:
+
+```{r}
+z_critical_A <- qnorm(1 - alpha_A / 2)
+
+z_critical_A
+
+# Negative critical value
+-z_critical_A
+```
+
+The rejection region is
+
+$$
+Z<-2.576
+\quad\text{or}\quad
+Z>2.576.
+$$
+
+Equivalently,
+
+$$
+\boxed{|Z|>2.576}.
+$$
+
+### Step 3: Make the decision
+
+```{r}
+abs(z_A) > z_critical_A
+```
+
+R returns `FALSE`.
+
+We fail to reject $H_0$.
+
+### Step 4: Calculate the p-value
+
+For a two-tailed Z-test,
+
+$$
+p=2P(Z>|z_{\text{observed}}|).
+$$
+
+```{r}
+pvalue_A <- 2 * pnorm(
+  abs(z_A),
+  lower.tail = FALSE
+)
+
+pvalue_A
+```
+
+We obtain
+
+$$
+\boxed{p\approx0.1336}.
+$$
+
+Since
+
+$$
+0.1336>0.01,
+$$
+
+we fail to reject $H_0$.
+
+### Conclusion
+
+At the 1% significance level, there is insufficient evidence to conclude that the population mean differs from 50.
+
+---
+
+## Classroom Example B: Right-Tailed Z-Test
+
+Suppose
+
+$$
+H_0:\mu=70
+$$
+
+versus
+
+$$
+H_a:\mu>70.
+$$
+
+We are given
+
+$$
+\alpha=0.09,\quad
+\overline{x}=74,\quad
+n=36,\quad
+\sigma=12.
+$$
+
+### Step 1: Calculate the test statistic
+
+```{r}
+mu0_B <- 70
+xbar_B <- 74
+sigma_B <- 12
+n_B <- 36
+
+alpha_B <- 0.09
+
+z_B <- (xbar_B - mu0_B) /
+  (sigma_B / sqrt(n_B))
+
+z_B
+```
+
+We obtain
+
+$$
+\boxed{z=2}.
+$$
+
+### Step 2: Find the rejection region
+
+For a right-tailed test,
+
+$$
+\text{Reject }H_0\text{ if }Z>z_\alpha.
+$$
+
+Use `qnorm()`:
+
+```{r}
+z_critical_B <- qnorm(1 - alpha_B)
+
+z_critical_B
+```
+
+We obtain approximately
+
+$$
+z_\alpha=1.341.
+$$
+
+Thus, the rejection region is
+
+$$
+Z>1.341.
+$$
+
+Since
+
+$$
+2>1.341,
+$$
+
+we reject $H_0$.
+
+### Step 3: Calculate the p-value
+
+For a right-tailed test,
+
+$$
+p=P(Z>2).
+$$
+
+```{r}
+pvalue_B <- pnorm(
+  z_B,
+  lower.tail = FALSE
+)
+
+pvalue_B
+```
+
+We obtain
+
+$$
+\boxed{p\approx0.0228}.
+$$
+
+### Step 4: Compare the same p-value with different significance levels
+
+One advantage of reporting a p-value is that we can assess statistical significance at different significance levels.
+
+```{r}
+# Compare the p-value with three significance levels
+
+alpha_levels_B <- c(0.09, 0.05, 0.01)
+
+data.frame(
+  significance_level = alpha_levels_B,
+  p_value = rep(pvalue_B, length(alpha_levels_B)),
+  reject_H0 = pvalue_B < alpha_levels_B
+)
+```
+
+The results show that:
+
+- At $\alpha=0.09$, reject $H_0$.
+- At $\alpha=0.05$, reject $H_0$.
+- At $\alpha=0.01$, fail to reject $H_0$.
+
+**Important observation:** The p-value does not change when we choose a different significance level. The significance decision may change because we compare the same p-value against a different threshold.
+
+---
+
+## Hypothesis Testing for a Population Mean When $\sigma$ Is Unknown
+
+When the population standard deviation is unknown, we generally use a **one-sample t-test**.
+
+The test statistic is
+
+$$
+\boxed{
+T=\frac{\overline{X}-\mu_0}{S/\sqrt{n}}.
+}
+$$
+
+For independent observations from a Normal population, under $H_0$,
+
+$$
+T\sim t_{n-1}.
+$$
+
+The degrees of freedom are
+
+$$
+df=n-1.
+$$
+
+In R, the relevant functions are:
+
+- `qt()` for t critical values.
+- `pt()` for t probabilities and p-values.
+
+For sufficiently large samples, t-based procedures can also be appropriate approximately under suitable conditions.
+
+---
+
+## Classroom Example: Cholesterol Levels
+
+Recall the cholesterol example from Unit 07.
+
+Let
+
+$$
+\mu=\text{population mean cholesterol level among 70-year-old American men}.
+$$
+
+We want to test
+
+$$
+H_0:\mu=45.5
+$$
+
+versus
+
+$$
+H_a:\mu<45.5.
+$$
+
+We are given
+
+$$
+n=19,\quad
+\overline{x}=44.2,\quad
+s=3.8.
+$$
+
+The population standard deviation is unknown.
+
+Assume the population distribution is Normal.
+
+We use
+
+$$
+\alpha=0.05.
+$$
+
+### Step 1: Calculate the t-test statistic
+
+```{r}
+mu0_chol <- 45.5
+
+xbar_chol <- 44.2
+
+s_chol <- 3.8
+
+n_chol <- 19
+
+alpha_chol <- 0.05
+
+# Degrees of freedom
+df_chol <- n_chol - 1
+
+# Standard error
+SE_chol <- s_chol / sqrt(n_chol)
+
+# Observed t-test statistic
+t_chol <- (xbar_chol - mu0_chol) / SE_chol
+
+df_chol
+t_chol
+```
+
+We obtain
+
+$$
+df=18,\qquad t\approx-1.491.
+$$
+
+### Step 2: Find the rejection region
+
+Since the alternative hypothesis is left-tailed, we reject $H_0$ for sufficiently negative values of $T$.
+
+The critical value is
+
+$$
+t_{0.05,18}=-1.734.
+$$
+
+Using R:
+
+```{r}
+t_critical_chol <- qt(
+  alpha_chol,
+  df = df_chol
+)
+
+t_critical_chol
+```
+
+Thus, the rejection region is
+
+$$
+\boxed{T<-1.734}.
+$$
+
+### Step 3: Make the decision
+
+The observed t-test statistic is approximately
+
+$$
+t=-1.491.
+$$
+
+Since
+
+$$
+-1.491>-1.734,
+$$
+
+the statistic does not fall in the rejection region.
+
+Check in R:
+
+```{r}
+t_chol < t_critical_chol
+```
+
+We fail to reject $H_0$.
+
+### Step 4: Calculate the p-value
+
+For a left-tailed t-test,
+
+$$
+p=P(T_{18}\le -1.491).
+$$
+
+Use `pt()`:
+
+```{r}
+pvalue_chol <- pt(
+  t_chol,
+  df = df_chol
+)
+
+pvalue_chol
+```
+
+We obtain approximately
+
+$$
+\boxed{p=0.0766}.
+$$
+
+Since
+
+$$
+0.0766>0.05,
+$$
+
+we fail to reject $H_0$.
+
+### Conclusion
+
+At the 5% significance level, the sample does not provide sufficient evidence to conclude that the population mean cholesterol level is below 45.5.
+
+**Important:** Failing to reject $H_0$ does not prove that the population mean equals 45.5.
+
+---
+
+
+
+
+## Example 3: Hypothesis Testing for a Population Proportion
+
+A gambler develops a new strategy for a game.
+
+Historically, the probability of winning the game is 0.49.
+
+The gambler believes the new strategy increases the probability of winning.
+
+He plays the game 80 times and wins 44 games.
+
+Assume the games are independent and that the probability of winning remains constant.
+
+Let
+
+$$
+p=\text{population probability of winning using the new strategy}.
+$$
+
+We want to test the new strategy at
+
+$$
+\alpha=0.05.
+$$
+
+### Part (a): State the hypotheses
+
+Since the gambler believes the new strategy increases the winning probability, we use a right-tailed test.
+
+$$
+H_0:p=0.49
+$$
+
+versus
+
+$$
+H_a:p>0.49.
+$$
+
+### Step 1: Calculate the sample proportion
+
+We are given
+
+$$
+n=80,\quad X=44.
+$$
+
+The sample proportion is
+
+$$
+\widehat p=\frac{44}{80}=0.55.
+$$
+
+In R:
+
+```{r}
+n_gambler <- 80
+
+X_gambler <- 44
+
+p0_gambler <- 0.49
+
+alpha_gambler <- 0.05
+
+phat_gambler <- X_gambler / n_gambler
+
+phat_gambler
+```
+
+We obtain
+
+$$
+\widehat p=0.55.
+$$
+
+
+### Step 2: Calculate the test statistic
+
+The one-proportion Z-test statistic is
+
+$$
+\boxed{
+Z=
+\frac{\widehat p-p_0}
+{\sqrt{p_0(1-p_0)/n}}.
+}
+$$
+
+Using R:
+
+```{r}
+# Standard error under H0
+SE_gambler <- sqrt(
+  p0_gambler * (1 - p0_gambler) / n_gambler
+)
+
+# Z-test statistic
+z_gambler <- (phat_gambler - p0_gambler) /
+  SE_gambler
+
+z_gambler
+```
+
+We obtain approximately
+
+$$
+\boxed{z=1.074}.
+$$
+
+### Step 4: Find the rejection region
+
+Since this is a right-tailed test at $\alpha=0.05$,
+
+$$
+\text{Reject }H_0\text{ if }Z>1.645.
+$$
+
+Use R:
+
+```{r}
+z_critical_gambler <- qnorm(1 - alpha_gambler)
+
+z_critical_gambler
+```
+
+Compare:
+
+```{r}
+z_gambler > z_critical_gambler
+```
+
+R returns `FALSE`.
+
+We fail to reject $H_0$.
+
+### Step 5: Calculate the p-value
+
+For a right-tailed Z-test,
+
+$$
+p=P(Z>1.074).
+$$
+
+Using R:
+
+```{r}
+pvalue_gambler <- pnorm(
+  z_gambler,
+  lower.tail = FALSE
+)
+
+pvalue_gambler
+```
+
+We obtain approximately
+
+$$
+\boxed{p=0.1415}.
+$$
+
+Since
+
+$$
+0.1415>0.05,
+$$
+
+we fail to reject $H_0$.
+
+### Conclusion
+
+At the 5% significance level, the results do not provide sufficient statistical evidence that the gambler's new strategy increases the probability of winning above 0.49.
+
+Although the observed winning proportion was 0.55, the difference is not statistically significant at the chosen level.
+
+
+---
+
+## Example 3(b): What if the Gambler Won 55 Out of 100 Games?
+
+Suppose the gambler instead played
+
+$$
+n=100
+$$
+
+games and won
+
+$$
+X=55.
+$$
+
+The sample proportion is still
+
+$$
+\widehat p=0.55.
+$$
+
+Would the p-value increase or decrease?
+
+### Step 1: Calculate the Z-test statistic
+
+```{r}
+n_gambler2 <- 100
+
+X_gambler2 <- 55
+
+phat_gambler2 <- X_gambler2 / n_gambler2
+
+# Same null proportion
+p0_gambler2 <- 0.49
+
+SE_gambler2 <- sqrt(
+  p0_gambler2 * (1 - p0_gambler2) / n_gambler2
+)
+
+z_gambler2 <- (phat_gambler2 - p0_gambler2) /
+  SE_gambler2
+
+z_gambler2
+```
+
+We obtain
+
+$$
+\boxed{z\approx1.200}.
+$$
+
+### Step 2: Find the p-value
+
+```{r}
+pvalue_gambler2 <- pnorm(
+  z_gambler2,
+  lower.tail = FALSE
+)
+
+pvalue_gambler2
+```
+
+We obtain approximately
+
+$$
+\boxed{p=0.1150}.
+$$
+
+### Step 3: Compare the two experiments
+
+```{r}
+data.frame(
+  sample_size = c(80, 100),
+  wins = c(44, 55),
+  sample_proportion = c(
+    phat_gambler,
+    phat_gambler2
+  ),
+  z_statistic = c(
+    z_gambler,
+    z_gambler2
+  ),
+  p_value = c(
+    pvalue_gambler,
+    pvalue_gambler2
+  )
+)
+```
+
+**Observation:** The sample proportion remains 0.55, but the p-value decreases as the sample size increases.
+
+This happens because a larger sample size reduces the standard error.
+
+However, the new p-value is still greater than 0.05, so we continue to fail to reject $H_0$.
+
+---
+
+## Example 4: Hypothesis Testing for a Population Variance
+
+A manufacturer produces sticks of dynamite designed to detonate after approximately 25 seconds.
+
+For safety and consistency, the manufacturer wants the variability in detonation times to remain small.
+
+The claimed population variance is
+
+$$
+\sigma_0^2=0.25\text{ seconds}^2.
+$$
+
+The manufacturer is concerned that the actual variance may be larger.
+
+Assume the detonation times form an independent random sample from a Normal population.
+
+The sample information is
+
+$$
+n=20,
+$$
+
+$$
+\overline{x}=25\text{ seconds},
+$$
+
+$$
+s^2=0.2916\text{ seconds}^2.
+$$
+
+We will test at
+
+$$
+\alpha=0.01.
+$$
+
+### Step 1: State the hypotheses
+
+We want to determine whether the population variance exceeds 0.25.
+
+Therefore,
+
+$$
+H_0:\sigma^2=0.25
+$$
+
+versus
+
+$$
+H_a:\sigma^2>0.25.
+$$
+
+This is a right-tailed chi-square test.
+
+### Step 2: Calculate the chi-square test statistic
+
+When testing a population variance from a Normal population, the test statistic is
+
+$$
+\boxed{
+\chi^2=
+\frac{(n-1)S^2}{\sigma_0^2}.
+}
+$$
+
+Under the null hypothesis,
+
+$$
+\chi^2\sim\chi^2_{n-1}.
+$$
+
+Enter the values into R:
+
+```{r}
+n_var <- 20
+
+s2_var <- 0.2916
+
+sigma2_0 <- 0.25
+
+alpha_var <- 0.01
+
+# Degrees of freedom
+df_var <- n_var - 1
+
+# Chi-square test statistic
+chisq_var <- (n_var - 1) * s2_var / sigma2_0
+
+df_var
+chisq_var
+```
+
+We obtain
+
+$$
+\boxed{\chi^2=22.1616}.
+$$
+
+### Step 3: Find the rejection region
+
+For a right-tailed chi-square test at $\alpha=0.01$, reject $H_0$ when
+
+$$
+\chi^2>\chi^2_{0.01,19}.
+$$
+
+We use `qchisq()` to find the critical value.
+
+```{r}
+chisq_critical_var <- qchisq(
+  1 - alpha_var,
+  df = df_var
+)
+
+chisq_critical_var
+```
+
+We obtain
+
+$$
+\boxed{\chi^2_{0.01,19}\approx36.191}.
+$$
+
+Therefore, the rejection region is
+
+$$
+\chi^2>36.191.
+$$
+
+### Step 4: Make the decision
+
+Our observed statistic is approximately
+
+$$
+\chi^2=22.162.
+$$
+
+Since
+
+$$
+22.162<36.191,
+$$
+
+we fail to reject $H_0$.
+
+Check in R:
+
+```{r}
+chisq_var > chisq_critical_var
+```
+
+R returns `FALSE`.
+
+### Step 5: Calculate the p-value
+
+For this right-tailed chi-square test,
+
+$$
+p=P(\chi^2_{19}>22.1616).
+$$
+
+We use `pchisq()`.
+
+```{r}
+pvalue_var <- pchisq(
+  chisq_var,
+  df = df_var,
+  lower.tail = FALSE
+)
+
+pvalue_var
+```
+
+We obtain approximately
+
+$$
+\boxed{p=0.2763}.
+$$
+
+Since
+
+$$
+0.2763>0.01,
+$$
+
+we fail to reject $H_0$.
+
+### Conclusion
+
+At the 1% significance level, there is insufficient statistical evidence that the population variance in detonation times exceeds 0.25 seconds squared.
+
+**Important:** We have not proven that the variance equals 0.25. We have only concluded that the observed sample does not provide sufficient evidence that it is larger.
+
+
+---
+
+
+## Connecting Confidence Intervals and Hypothesis Tests
+
+In Unit 07, we used confidence intervals to estimate unknown population parameters.
+
+In Unit 08, we use hypothesis tests to evaluate claims about those parameters.
+
+For a two-sided Z-test at significance level $\alpha$, the test rejects
+
+$$
+H_0:\mu=\mu_0
+$$
+
+when $\mu_0$ lies outside the corresponding $100(1-\alpha)\%$ two-sided Z-confidence interval.
+
+Let us revisit Classroom Example A.
+
+We had
+
+$$
+H_0:\mu=50,
+$$
+
+with
+
+$$
+\overline{x}=53,\quad n=64,\quad\sigma=16.
+$$
+
+We used
+
+$$
+\alpha=0.01.
+$$
+
+Therefore, the corresponding confidence level is
+
+$$
+1-\alpha=0.99.
+$$
+
+### Construct the 99% confidence interval
+
+```{r}
+xbar_CI <- 53
+
+sigma_CI <- 16
+
+n_CI <- 64
+
+alpha_CI <- 0.01
+
+z_critical_CI <- qnorm(1 - alpha_CI / 2)
+
+ME_CI <- z_critical_CI * sigma_CI / sqrt(n_CI)
+
+CI_lower <- xbar_CI - ME_CI
+
+CI_upper <- xbar_CI + ME_CI
+
+c(lower = CI_lower, upper = CI_upper)
+```
+
+Now check whether the null hypothesis value $\mu_0=50$ lies inside the interval.
+
+```{r}
+mu0_CI <- 50
+
+CI_lower <= mu0_CI && mu0_CI <= CI_upper
+```
+
+R returns `TRUE`.
+
+Because 50 lies inside the corresponding 99% confidence interval, we fail to reject $H_0$ at $\alpha=0.01$.
+
+This agrees with the two-tailed Z-test performed earlier.
+
+**Important:** This equivalence applies when the confidence interval and the two-sided test use compatible methods and significance levels. It should not automatically be applied to every one-sided or approximate procedure.
+
+---
+
+## Quick Reference: Hypothesis Testing Functions in R
+
+### Left-tailed Z-test
+
+```{r}
+# Example observed Z-statistic
+z <- -1.50
+
+# p-value
+pnorm(z)
+
+# Critical value at alpha = 0.05
+qnorm(0.05)
+```
+
+### Right-tailed Z-test
+
+```{r}
+z <- 1.50
+
+# p-value
+pnorm(z, lower.tail = FALSE)
+
+# Critical value at alpha = 0.05
+qnorm(0.95)
+```
+
+### Two-tailed Z-test
+
+```{r}
+z <- 1.50
+
+# p-value
+2 * pnorm(abs(z), lower.tail = FALSE)
+
+# Positive critical value at alpha = 0.05
+qnorm(0.975)
+```
+
+### Left-tailed t-test
+
+```{r}
+t <- -1.50
+df <- 18
+
+# p-value
+pt(t, df = df)
+
+# Critical value at alpha = 0.05
+qt(0.05, df = df)
+```
+
+### Right-tailed t-test
+
+```{r}
+t <- 1.50
+df <- 18
+
+# p-value
+pt(t, df = df, lower.tail = FALSE)
+
+# Critical value at alpha = 0.05
+qt(0.95, df = df)
+```
+
+### Two-tailed t-test
+
+```{r}
+t <- 1.50
+df <- 18
+
+# p-value
+2 * pt(abs(t), df = df, lower.tail = FALSE)
+
+# Positive critical value at alpha = 0.05
+qt(0.975, df = df)
+```
+
+### Right-tailed chi-square test
+
+```{r}
+chisq <- 22.16
+df <- 19
+
+# p-value
+pchisq(chisq, df = df, lower.tail = FALSE)
+
+# Critical value at alpha = 0.01
+qchisq(0.99, df = df)
+```
+
+
+---
+
+## Final Reminders
+
+1. **Identify the parameter** being tested: a population mean, proportion, or variance.
+2. **State the hypotheses** before calculating the test statistic.
+3. **Choose the correct statistical distribution** based on the problem and its assumptions.
+4. Use `qnorm()`, `qt()`, or `qchisq()` to find critical values.
+5. Use `pnorm()`, `pt()`, or `pchisq()` to calculate p-values.
+6. Remember that `lower.tail = FALSE` requests the probability to the right of the specified value.
+7. For symmetric Z- and t-distributions, two-sided p-values are twice the corresponding one-tail probability beyond the absolute test statistic.
+8. Reject $H_0$ when the p-value is less than or equal to the chosen significance level; otherwise, fail to reject $H_0$.
+9. Statistical significance does not necessarily imply practical importance.
+10. **Failing to reject $H_0$ does not mean that $H_0$ has been proven true.**
+
+The goal of learning R is not simply to obtain numerical answers more quickly. You should also understand the hypotheses, assumptions, statistical reasoning, and interpretation of each result.
+
+
+
+
+
+
+\
+\
+\
+\
+\
+
+
+
+# Group Works:
+
+- Make sure you are synchronized in a group of at least two students.
+- Download the .qmd file for this activity [here](../activity_templates/Unit-R.D-Hypothesis-in-R.qmd) and open in R-studio.
+- Work through the following examples that we have discussed in the class - it is highly recommended you have your solved handouts with you or download the solved one from the Canvas.
+- Work in a group, share your thoughts.
+- I will be moving around, raise your hand if you have any question!
+
+
+
+
+# Group exercises
+
+Work in groups of two or three. Before running any code, agree on the population parameter, the hypotheses, and the direction of the test. Take turns writing the R code and checking the tail. Use the significance level given in each exercise, keep full precision when making your decision, and write a conclusion in context. Use the solutions at the end to check your work after your group finishes.
+
+## Exercise 1: Are the bottles filled to the target?
+
+A beverage company targets a mean fill volume of 500 mL. A quality engineer wants to know whether the population mean fill volume differs from the target. An independent random sample of 49 bottles has a mean fill volume of 496.2 mL. Assume fill volumes are normally distributed with a known population standard deviation of 12 mL. Use $\alpha=0.05$.
+
+1. Define the population parameter, state the hypotheses, and choose the test.
+
+$$
+\mu=? \\
+
+\sigma=? \\
+
+H_0:\mu=? \\
+
+H_a:\mu ? \\
+
+$$
+mu = ?
+sigma = ?
+H_0: mu =?
+H_a: mu > or < or NE ?
+
+
+2. Calculate the observed test statistic. Use R to find both critical values and the $p$-value. Do the two decision methods agree?
+
+Hint: Create Chunk first for the codes
+```{r}
+# Given information
+
+mu0_iron <- 80
+sigma_iron <- 10
+n_iron <- 30
+xbar_iron <- 76
+
+alpha_iron <- 0.05
+
+# Calculate the standard error
+SE_iron <- sigma_iron / sqrt(n_iron)
+
+# Calculate the Z-test statistic
+z_iron <- (xbar_iron - mu0_iron) / SE_iron
+
+z_iron
+## [1] -2.19089
+```
+
+
+3. Construct the corresponding 95% confidence interval in R (see Unit-R.C for references). Explain how it supports the same test decision.
+
+Hint: Create Chunk first for the codes
+
+
+
+
+
+
+## Exercise 2: Is the mean processing time below 30 minutes?
+
+A lab wants to determine whether the mean processing time under a new procedure is below 30 minutes. An independent random sample of 16 jobs has a mean processing time of 28.6 minutes and a sample standard deviation of 3.6 minutes. Assume the population is normally distributed and its standard deviation is unknown. Use $\alpha=0.05$.
+
+1. Define the population parameter and state the hypotheses. Explain which reference distribution to use and give its degrees of freedom.
+
+
+2. Calculate the observed test statistic. Use R to find the critical value and the $p$-value. State your decision and conclusion.
+
+
+
+
+
+
+
+
+## Exercise 3: Does the new practice format increase completion?
+
+Historically, 60% of students who start a practice module finish it. An instructor wants to know whether a redesigned module has a higher completion rate. In an independent random sample, 68 of 100 students who started the redesigned module finished it. Use $\alpha=0.05$.
+
+1. Define the population proportion and state the hypotheses. Use the null proportion to check that the expected numbers of completions and noncompletions are each at least 15.
+
+
+
+
+2. Compute the sample proportion and the one-proportion $Z$ statistic. Find the critical value and the $p$-value in R, then state your conclusion.
+
+
+
+3. Suppose instead that 204 of 300 independently sampled students finished the redesigned module. Before running R, predict what will happen to the standard error and the $p$-value. Recalculate both and explain whether the decision changes.
+
+
+
+
+
+## Exercise 4: Has the machine become less consistent?
+
+A packaging machine is calibrated to produce packages with a weight variance of $1.00~\mathrm{g}^2$. An engineer suspects the variance has increased. An independent random sample of 25 packages has a mean weight of 250.3 g and a sample variance of $1.65~\mathrm{g}^2$. Assume that package weights are normally distributed. Use $\alpha=0.01$.
+
+1. Define the population parameter, state the hypotheses, and identify the appropriate test. Which sample summary is needed to compute the test statistic?
+
+
+
+2. Calculate the observed test statistic. Use R to find the critical value and the $p$-value. State your decision and conclusion.
+
+
+
+3. How would your decision change at $\alpha=0.05$? Explain why the same $p$-value applies at both significance levels.
+
+
+
+
+
+
+
+
+
+
+\
+\
+\
+\
+
+
+
+# Solutions
+
+## Solution 1: Two-sided Z-test for a mean
+
+Let $\mu$ be the population mean fill volume in mL. The hypotheses are $H_0:\mu=500$ and $H_a:\mu\ne500$. The independent observations come from a normal population with a known standard deviation, so a one-sample $Z$-test applies.
+
+```{r solution-fill}
+mu0 <- 500
+xbar <- 496.2
+sigma <- 12
+n <- 49
+alpha <- 0.05
+
+se <- sigma / sqrt(n)
+z_obs <- (xbar - mu0) / se
+z_crit <- qnorm(1 - alpha / 2)
+p_value <- 2 * pnorm(abs(z_obs), lower.tail = FALSE)
+
+c(z = z_obs, lower_critical = -z_crit,
+  upper_critical = z_crit, p_value = p_value)
+
+c(reject_by_cutoff = abs(z_obs) > z_crit,
+  reject_by_p_value = p_value <= alpha)
+
+margin <- z_crit * se
+ci <- c(lower = xbar - margin, upper = xbar + margin)
+ci
+```
+
+
+The observed statistic is $z\approx-2.217$, which is below the lower critical value of $-1.960$. The $p$-value is about $0.02665$, so both methods reject $H_0$. At the 5% significance level, the data provide evidence that the population mean fill volume differs from 500 mL.
+
+The 95% confidence interval is approximately $(492.84,499.56)$ mL. Since 500 mL falls outside the interval, the interval agrees with the two-sided test at $\alpha=0.05$.
+
+
+
+## Solution 2: Left-tailed t-test for a mean
+
+Let $\mu$ be the population mean processing time in minutes under the new procedure. Test $H_0:\mu=30$ against $H_a:\mu<30$. The population standard deviation is unknown. With independent observations from a normal population, the one-sample test statistic follows a $t$ distribution with $16-1=15$ degrees of freedom under $H_0$.
+
+```{r solution-lab}
+mu0 <- 30
+xbar <- 28.6
+s <- 3.6
+n <- 16
+alpha <- 0.05
+df <- n - 1
+
+t_obs <- (xbar - mu0) / (s / sqrt(n))
+t_crit <- qt(alpha, df = df)
+p_value <- pt(t_obs, df = df)
+
+c(df = df, t = t_obs, critical = t_crit, p_value = p_value)
+p_value <= alpha
+
+```
+
+
+The observed statistic is $t\approx-1.556$, above the left-tail cutoff of $-1.753$. The $p$-value is about $0.07033$, so we fail to reject $H_0$. At the 5% significance level, there is insufficient evidence that the population mean processing time is below 30 minutes.
+
+
+
+
+## Solution 3: Right-tailed Z-test for a proportion
+
+Let $p$ be the population proportion of students who finish the redesigned module among those who start it. Test $H_0:p=0.60$ against $H_a:p>0.60$.
+
+```{r solution-module}
+p0 <- 0.60
+alpha <- 0.05
+n <- c(100, 300)
+completed <- c(68, 204)
+
+expected_complete <- n * p0
+expected_incomplete <- n * (1 - p0)
+phat <- completed / n
+se <- sqrt(p0 * (1 - p0) / n)
+
+z_obs <- (phat - p0) / se
+z_crit <- qnorm(1 - alpha)
+p_value <- pnorm(z_obs, lower.tail = FALSE)
+
+z_crit
+data.frame(n, completed, expected_complete, expected_incomplete,
+           phat, se, z_obs, p_value, reject_H0 = p_value <= alpha)
+```
+
+
+- For $n=100$, the expected counts under $H_0$ are 60 and 40. Both meet the course cutoff of 15. The sample proportion is $0.68$, $z\approx1.633$, and the critical value is $1.645$. The $p$-value is about $0.05124$, so we fail to reject $H_0$. At the 5% significance level, there is insufficient evidence that the redesigned module has a completion rate above 60%.
+- For $n=300$, the expected counts are 180 and 120. The sample proportion is still $0.68$. The standard error falls from about $0.0490$ to $0.0283$, so the same difference from $0.60$ gives a larger statistic, $z\approx2.828$. The $p$-value falls to about $0.00234$, so we reject $H_0$. This larger sample provides evidence at the 5% level that the completion rate is above 60%.
+
+## Solution 4: Right-tailed chi-square test for a variance
+
+Let $\sigma^2$ be the population variance of package weights in $\mathrm{g}^2$. Test $H_0:\sigma^2=1.00$ against $H_a:\sigma^2>1.00$. Under $H_0$, the statistic $(n-1)S^2/\sigma_0^2$ follows a chi-square distribution with 24 degrees of freedom because the observations are independent and normally distributed. The calculation uses the sample variance and the sample size. The sample mean is irrelevant to this calculation.
+
+```{r solution-variance}
+sigma2_0 <- 1.00
+s2 <- 1.65
+n <- 25
+df <- n - 1
+alpha <- 0.01
+
+chisq_obs <- df * s2 / sigma2_0
+chisq_crit <- qchisq(1 - alpha, df = df)
+p_value <- pchisq(chisq_obs, df = df, lower.tail = FALSE)
+
+c(df = df, chi_square = chisq_obs, critical = chisq_crit,
+  p_value = p_value)
+
+alpha_levels <- c(0.01, 0.05)
+data.frame(alpha = alpha_levels, reject_H0 = p_value <= alpha_levels)
+```
+
+

@@ -1,0 +1,136 @@
+---
+title: "Unit 08: Hypothesis Testing"
+subtitle: "Instructor: Dr. Md Mutasim Billah"
+
+format:
+  html:
+    embed-resources: true
+    toc: true
+
+  pptx:
+    slide-level: 2
+    reference-doc: ../master-cwru.pptx
+    
+format-links: false
+---
+
+
+```{r setup}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE, 
+  warning = FALSE,
+  message = FALSE,
+  error = TRUE,
+  fig.height = 2.75, 
+  fig.width = 4.25,
+  fig.env = 'figure',
+  fig.pos = 'h',
+  fig.align = 'center')
+```
+
+
+# Resources
+
+
+## Handouts {-}
+
+::: {.incremental}
+
+- Download the [Unit 08 Handout: Hypothesis Testing](/handout/Unit-08-Hypothesis-Testing-Handout.pdf) before class and bring it with you.
+
+
+- I will continue to post additional handouts as we progress through the course. Please watch for **Canvas Announcements** when a new handout becomes available.
+
+- It is very important that you **bring the appropriate handout to class regularly**, either as a printed copy or on your writing device.
+
+:::
+
+
+
+## Lecture Notes {-}
+
+::: {.incremental}
+
+- Download the [Lecture Notes Unit 08: Hypothesis Testing](/handout/Unit_08_Hypothesis_Testing.pdf) -- review the covered topics thoroughly after class. These lecture notes provide a more detailed and elaborated version of the material covered during class.
+
+- For units where Lecture Notes are provided, they should serve as one of your core course resources. Together with your Class Notes, handouts, practice problems, and activity materials available on the course website, they provide a comprehensive foundation for preparing for quizzes, homework assignments, and exams.
+
+- You do not need to print the lecture notes or bring a printed copy to class. Save the printing money and buy yourself a treat instead! :)
+
+-When lecture notes are available, please follow this order when studying:
+
+  - Class Notes/Handouts: Your primary resource. These reflect exactly what we discuss, emphasize, and use in class.
+
+  - Lecture Notes/Activities in course website: Your main supplementary (required) resource. Use these for additional explanations, details, examples, and review after class.
+
+  - Textbook: Use it when you would like to deepen your understanding or go through some additional (optional) resource.
+
+Always prioritize the Class Notes (+Handouts) if you notice any difference in notation, terminology, approach, or emphasis between the Class Notes and the Lecture Notes. Occasionally, I may present a concept or use notation slightly differently in class. I will also do my best to point out any important discrepancies as we move through the semester.
+
+
+
+:::
+
+
+## Practice Problems {-}
+
+::: {.incremental}
+
+- **Practice Problems (PP)** are essential for strengthening your understanding, building confidence, and exploring the concepts covered in class.
+
+- The **Unit 08 Practice Problems** are available in Practice Problems tab of the course website.
+
+- Complete the relevant Practice Problems as we progress through the unit.
+
+- Make sure you have completed and reviewed the Practice Problems **before attempting the corresponding HW assignment**.
+
+:::
+
+
+## Power: Group Work {-}
+
+- Make sure you are synchronized in a group of at least two students and ready to start discussing.
+
+
+Recall: Via our chosen significance level (typically 0.05), we control the Type I error rate:
+
+P(Type I error) = P(reject $H_0$ | $H_0$ is actually true) = 0.05
+
+We have less control over the Type II error rate:
+
+P(Type II error) = P(fail to reject $H_0$ | $H_0$ actually false) = ???
+
+An important related concept is that of statistical **power**, the *true positive rate*. Specifically, power is the probability of (correctly!) rejecting $H_0$ when $H_0$ is actually false:
+
+power = P(reject $H_0$ | $H_0$ actually false) = 1 - P(Type II error)
+
+Less formally, statistical power is the probability of detecting a relationship when there truly is a relationship. Thus power is a good thing!! We want it to be as high as possible!! Mainly, if an effect exists, we want there to be a high chance that we detect it.
+
+Unfortunately, we can't control power. It's influenced by various factors. Navigate to [this page](https://rpsychologist.com/d3/NHST/) to check out an interactive visualization of the factors that influence statistical power.
+
+Under "Settings", next to the "Solve for?" text, click "Power". You will vary the 2 different parameters (significance level, and sample size) one at a time to understand how these factors affect power.
+
+Some context behind this interactive visualization:
+
+- Visualization is based on a one sample Z-test:    
+    This is a test for whether the true population mean equals a particular value. (e.g., true mean = 30)
+- Optional: The effect size slider is measured with a metric called Cohen's d:
+    - Cohen's d = magnitude of effect/standard deviation of response variable
+    - Here: how far is the true mean from the null value in units of SD?
+    - e.g., If the null value is 30, true mean is 40, and the true population SD of the quantity is 5, the Cohen’s d effect size is (40-30)/5 = 2.
+
+**Overall notes about the power investigations:**
+
+> Because power is the probability of correctly rejecting the null hypothesis (rejecting the null when the alternative hypothesis is true), parameter changes that increase the frequency of rejecting the null hypothesis will increase power. Keep this in mind as you work through. Visually, power corresponds to the light blue area under the distribution on the right. The distribution on the left is our familiar sampling distribution of the test statistic (here called $Z_{\text{crit}}$) under the null. The distribution on the right is very closely related but is the sampling distribution of the test statistics under the alternative hypothesis (which is why the $H_a$ label is above it). Power corresponds to the light blue area under the $H_A$ distribution because this area actually corresponds to the test statistics for which we would reject the null. The area represents the probability that we would obtain such test statistics if indeed the alternative were true. That is, the area represents the percentage of samples that would generate test statistics large enough to reject the null (if the alternative hypothesis were true).
+
+
+a. What is your intuition about how changing the significance level will change power? Check your intuition with the visualization and explain why this happens.
+
+> If the significance level increases, there is a "less stringent" threshold for rejecting the null (p-value only has to be less than some higher threshold). Increasing the significance level will result in more frequent rejections of the null, and thus higher power (but at the price of a higher type 1 error rate).
+
+
+b. Repeat Part a for the sample size.
+
+> If sample size increases, power should increase because higher sample size will decrease standard error, which will increase the test statistic, which more likely leads to rejecting the null.
+
