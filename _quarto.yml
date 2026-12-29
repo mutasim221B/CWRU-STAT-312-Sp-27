@@ -21,7 +21,8 @@ website:
   repo-url:  https://github.com/mutasim221b/CWRU-STAT-312-Sp-27
   favicon: STAT-312.png
   navbar:
-    background: primary
+    background: "#075E54"
+    foreground: "#FFFFFF"
     search: true
     left:
       - file: index.qmd
@@ -42,22 +43,22 @@ website:
     - id: activities
       title: "Activities"
       contents:
-          - "activities/Exam-3.qmd"
-          - "activities/Unit-09-Linear-Regression.qmd"
-          - "activities/Exam2.qmd"
-          - "activities/Unit-C-Two-Sample Inference.qmd"
-          - "activities/Unit-R.D-Hypothesis-in-R.qmd"
-          - "activities/Unit-R.C-Confidence-in-R.qmd"
-          - "activities/Unit-R.B-Normal-CTL-in-R.qmd"
-          - "activities/Unit-08-Hypothesis.qmd"
-          - "activities/Unit-07-Confidence-Interval.qmd"
-          - "activities/Unit-B-Point-Estimate.qmd"
-          - "activities/Unit-06-Normal-CTL.qmd"
-          - "activities/Exam1.qmd"
-          - "activities/Unit-A-Joint.qmd"
-          - "activities/Unit-04-Discrete.qmd"
-          - "activities/Unit-03-Probability.qmd"
-          - "activities/Unit-R.A-Intro-R.qmd"
+          # - "activities/Exam-3.qmd"
+          # - "activities/Unit-09-Linear-Regression.qmd"
+          # - "activities/Exam2.qmd"
+          # - "activities/Unit-C-Two-Sample Inference.qmd"
+          # - "activities/Unit-R.D-Hypothesis-in-R.qmd"
+          # - "activities/Unit-R.C-Confidence-in-R.qmd"
+          # - "activities/Unit-R.B-Normal-CTL-in-R.qmd"
+          # - "activities/Unit-08-Hypothesis.qmd"
+          # - "activities/Unit-07-Confidence-Interval.qmd"
+          # - "activities/Unit-B-Point-Estimate.qmd"
+          # - "activities/Unit-06-Normal-CTL.qmd"
+          # - "activities/Exam1.qmd"
+          # - "activities/Unit-A-Joint.qmd"
+          # - "activities/Unit-04-Discrete.qmd"
+          # - "activities/Unit-03-Probability.qmd"
+          # - "activities/Unit-R.A-Intro-R.qmd"
           - "activities/Unit-01-02A-Intro-Descriptive.qmd"
 
 
