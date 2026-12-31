@@ -4,7 +4,7 @@ sidebar: false
 ---
 
 # STAT 312. Basic Statistics for Engineering and Science  
-Case Western Reserve University, Fall 2026
+Case Western Reserve University, Spring 2027
 
 Welcome to the world of Statistics! Statistics is not just about theories & numbers — it’s about making sense of the world.  
 
@@ -20,7 +20,7 @@ Welcome to the world of Statistics! Statistics is not just about theories & numb
 -   **Section 104**: M/W/F 11:30-12:20pm, White Building 411
 -   **Section 105**: M/W/F 02:05-02:55pm, Nord Hall 410
 
-**Instructor's drop-in (office) hours:**
+**Instructor's office hours:**
 
 -   **Location:** My office (Sears 569)
 -   **Times:** M/W: 09-10am and 12:45 - 1:45pm 

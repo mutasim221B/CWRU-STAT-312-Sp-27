@@ -1,6 +1,6 @@
 ---
 title: "STAT 312. Basic Statistics for Engineering and Science"
-subtitle: "Case Western Reserve University, Fall 2026"
+subtitle: "Case Western Reserve University, Spring 2027"
 
 format:
   html:
@@ -24,28 +24,37 @@ format-links:
 
 Throughout the semester, we will develop the fundamental statistical and probabilistic tools used in **engineering and scientific problem solving**. Topics will include descriptive statistics, probability and probability distributions, sampling distributions, estimation, confidence intervals, hypothesis testing, and regression analysis. Our emphasis will be on developing statistical reasoning and intuition, understanding when and why particular methods are appropriate, and applying those methods to real-world problems. Rather than simply memorizing formulas, you will learn to select appropriate statistical methods, carry out analyses, interpret results, evaluate assumptions, and communicate conclusions in the context of the problem being studied.
 
-# Learning Objectives
 
+
+# Learning Objectives
 
 Upon completion of this course, students should be able to:
 
-- Build, use, and interpret **graphical and numerical summaries** of data.
+- Construct, interpret, and communicate **graphical and numerical summaries** of data to describe distributions, identify patterns, and explore relationships among variables.
 
 - Apply fundamental concepts of **probability**, including conditional probability, independence, random variables, and probability distributions, to engineering and scientific problems.
 
-- Identify and work with commonly used **discrete and continuous probability distributions**, and recognize situations in which they provide appropriate models.
+- Identify and work with commonly used **discrete and continuous probability distributions**, calculate probabilities and expected values, and recognize situations in which these distributions provide appropriate models.
 
-- Understand **sampling variability and sampling distributions**, including the role of the Central Limit Theorem in statistical inference.
+- Analyze **joint probability distributions** of discrete and continuous random variables, derive marginal and conditional distributions, and characterize relationships between random variables using independence, covariance, and correlation.
 
-- Use sample data to **estimate unknown population parameters** and quantify uncertainty using standard errors and confidence intervals.
+- Explain **sampling variability and sampling distributions**, including the role of the Central Limit Theorem in statistical inference.
 
-- Formulate appropriate **statistical hypotheses**, conduct hypothesis tests, interpret p-values, and draw conclusions in the context of an engineering or scientific problem.
+- Apply methods of **point and interval estimation** to estimate unknown population parameters and quantify uncertainty using standard errors and confidence intervals.
 
-- Build, interpret, and evaluate **simple linear regression and correlation models**, and use regression models for estimation and prediction.
+- Formulate appropriate **statistical hypotheses**, conduct hypothesis tests, interpret $p$-values, and draw conclusions in the context of engineering and scientific problems.
 
-- Use appropriate **statistical tools and software**, when needed, to support statistical calculations, data analysis, and interpretation.
+- Apply appropriate **two-sample inference** procedures to construct confidence intervals and conduct hypothesis tests for comparing population means, proportions, and variances, including methods for independent and paired samples, as applicable.
 
-- **Interpret and communicate statistical results** clearly using appropriate terminology, notation, reasoning, and evidence.
+- Apply **one-way Analysis of Variance (ANOVA)** to compare multiple population means in completely randomized experiments, distinguish between treatment and error variability, construct and interpret ANOVA tables, assess model assumptions through residual analysis, and conduct post hoc multiple comparisons using Fisher’s Least Significant Difference (LSD) method when appropriate.
+
+- Develop, interpret, and evaluate **simple and multiple linear regression models**, interpret regression coefficients and correlation measures, assess model assumptions through residual diagnostics, evaluate goodness of fit using $R^2$ and adjusted $R^2$, and use fitted models for estimation and prediction.
+
+- Apply **Analysis of Variance (ANOVA) in multiple linear regression** to partition total variability into explained and unexplained components, construct and interpret regression ANOVA tables, assess overall model significance using $F$-tests, evaluate individual regression coefficients using $t$-tests, and interpret sequential sums of squares.
+
+- Use **R and other appropriate statistical tools** to perform statistical calculations, visualize data, fit and evaluate statistical models, and interpret statistical output.
+
+- **Interpret and communicate statistical findings** clearly and effectively using appropriate terminology, mathematical notation, statistical reasoning, and supporting evidence, while recognizing the assumptions and limitations of the methods employed.
 
 
 
@@ -80,16 +89,14 @@ Outside of my academic work, I enjoy spending time outdoors with family and frie
 
 
 
-## About your Graders
+## About your GTAs
 
 
-We have three wonderful **STAT 312 graders** this semester! Their primary role is to assist with the **assessment and grading of course assignments** and, when appropriate, portions of exams and other course assessments.
+We have three wonderful **STAT 312 GTAs** this semester! Their primary role is to assist with the **assessment and grading of course assignments** and other course assessments (i.e., midterm exams). The GTAs will follow grading guidelines established by the instructor to help ensure that student work is evaluated consistently and fairly. 
 
-The graders will follow grading guidelines established by the instructor to help ensure that student work is evaluated consistently and fairly. Please keep in mind that graders do not determine course policies, assignment requirements, grading schemes, or final course grades.
+For questions related to HW grading, please contact the grader who graded your work. For example, if a grader was responsible for Student 1, please contact that grader only for questions about Student 1. If your question involves a course policy, extension, accommodation, academic integrity concern, midterm exam grading, or another matter requiring an instructor-level decision, please contact me directly.
 
-For questions related to grading, please contact the grader who graded that specific problem. For example, if a grader was responsible for Problem 1, please contact that grader only for questions about Problem 1. If your question involves a course policy, extension, accommodation, academic integrity concern, or another matter requiring an instructor-level decision, please contact me directly.
-
-In selecting and working with our graders, we emphasize **fairness, professionalism, kindness, and respect**. I expect the same from students in all interactions with them. Please respect the time, effort, and important contribution of our graders in supporting STAT 312 throughout the semester.
+In selecting and working with our graders, we emphasize **fairness, professionalism, kindness, and respect**. I expect the same from students in all interactions with them. Please respect the time, effort, and important contribution of our GTAs in supporting STAT 312 throughout the semester.
 
 <br><br><br><br>
 
@@ -97,21 +104,19 @@ In selecting and working with our graders, we emphasize **fairness, professional
 
 ## Textbooks & Online Course Manual
 
-- Applied Statistics and Probability for Engineers, 7th edition, by Montgomery and Runger. You can download an e-Book from Canvas (Files).
+- Applied Statistics and Probability for Engineers, 7th edition, by Montgomery and Runger and Statistical Methods for Engineers, by Vining and Kowalski. You can download an e-Book from Canvas (Files).
 
-- Statistical Methods for Engineers, by Vining and Kowalski. You can download an e-Book from Canvas (Files).
-
-- The [online course website](https://mutasim221b.github.io/CWRU-STAT-312-Fall-26/) includes all the course resources.
+- The [online course website](https://mutasim221b.github.io/CWRU-STAT-312-Sp-27/) includes all the course resources.
 
 - See the rough [schedule](https://docs.google.com/spreadsheets/d/16jPhUjlyee5PkXYkTi81HqbMs_XqtgzI39InAWzJPNY/edit?usp=sharing) of the course, which will be updated throughout the semester.
 
 ## Canvas
-[Canvas](https://canvas.case.edu/) includes announcements, general resources, submission links, feedback, and a discussion forum for student questions.
+[Canvas](https://canvas.case.edu/) includes announcements, general resources, submission links, quizzes, feedback, and a discussion forum for student questions.
 
 
 ## Statistical software
 
-We will use the (completely free and open source) R programming language for some data analysis in this course. RStudio (an interface for R) facilitates the use of R. 
+We will use the (completely free and open source) R programming language for some analysis in this course. RStudio (an interface for R) facilitates the use of R. 
 
 - Desktop version: Download for Windows or Mac at <https://posit.co/downloads/>. Note: You first need to download and install R on your computer in order to use the desktop version of RStudio
 
