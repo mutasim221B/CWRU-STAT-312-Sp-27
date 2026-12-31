@@ -78,7 +78,7 @@ width="150" style="float: right; padding-right: 20px; padding-bottom: 20px;"/>
 
 ::: {.callout-note title="Notes from \"your instructor\""}
 Greetings! You can call me *Bill* or *Dr. Billah* or *Professor Billah* & I use he/him pronouns. Back when I was an undergrad student, I didn’t have the best experience in Intro Stat - those courses often emphasized formulas over real understanding. That experience has shaped my teaching - I concentrate on illustrating how statistical theories connect and can be applied in the real world. I’m excited to teach STAT 312 and to create a more meaningful experience - one that helps all students feel confident applying it beyond the classroom. My methodological research lies at the intersection of statistical genetics, biostatistics, and genomics. My current research interests include developing novel statistical methods and computationally efficient bioinformatics tools, leveraging modern machine- and deep-learning approaches analyze high-dimensional next-generation sequencing and multi-omics data to identify genes and regulatory mechanisms underlying complex diseases. 
-Outside of my academic work, I enjoy spending time outdoors with family and friends or cooking variety of foods. If you can’t find me anywhere, I might be busy playing soccer or exploring new worlds on my PS5 Pro!
+Outside of my academic work, I enjoy spending time outdoors with family and friends or cooking variety of foods. If you can’t find me anywhere, I might be busy exploring new worlds or trying to defeat a boss in souls game on my PS5 Pro!
 :::
 
 **Office hours:**
@@ -89,14 +89,21 @@ Outside of my academic work, I enjoy spending time outdoors with family and frie
 
 
 
-## About your GTAs
+## About Your GTAs
 
+We have two wonderful **STAT 312 GTAs** this semester! They will play an important role in supporting your learning experience throughout the semester. Their responsibilities include:
 
-We have three wonderful **STAT 312 GTAs** this semester! Their primary role is to assist with the **assessment and grading of course assignments** and other course assessments (i.e., midterm exams). The GTAs will follow grading guidelines established by the instructor to help ensure that student work is evaluated consistently and fairly. 
+- Holding **weekly office hours** to help you understand course concepts, work through practice problems, and clarify questions related to course materials and homework assignments.
+- Participating in **selected class meetings**, occasionally teaching portions of a lesson or leading an entire class session, facilitating discussions, providing guidance, and supporting active and collaborative learning.
+- Assisting with the **assessment and grading of homework assignments and other course assessments**, including midterm exams. The GTAs will follow grading guidelines established by the instructor to ensure that student work is evaluated consistently and fairly.
 
-For questions related to HW grading, please contact the grader who graded your work. For example, if a grader was responsible for Student 1, please contact that grader only for questions about Student 1. If your question involves a course policy, extension, accommodation, academic integrity concern, midterm exam grading, or another matter requiring an instructor-level decision, please contact me directly.
+I strongly encourage you to take advantage of the GTAs’ office hours and engage with them during class activities. They are valuable resources for your academic success, and I hope you will feel comfortable reaching out to them whenever you need additional support.
 
-In selecting and working with our graders, we emphasize **fairness, professionalism, kindness, and respect**. I expect the same from students in all interactions with them. Please respect the time, effort, and important contribution of our GTAs in supporting STAT 312 throughout the semester.
+For **questions related to homework grading**, please contact the GTA responsible for grading the specific problem in question. For example, if a GTA was responsible for grading student 1, please direct all grading-related questions about student 1 to that GTA.
+
+If your question involves a **course policy, extension, accommodation, academic integrity concern, midterm exam grading**, or another matter requiring an instructor-level decision, please contact me directly.
+
+In selecting and working with our GTAs, we emphasize **fairness, professionalism, kindness, and mutual respect**. I expect the same from students in all interactions with them. Please recognize and respect the time, effort, and valuable contributions of our GTAs in supporting your learning and making STAT 312 a positive and productive experience for everyone throughout the semester.
 
 <br><br><br><br>
 
@@ -168,7 +175,7 @@ This forum is where you’ll communicate outside class. Students can post and an
   - **Info** (what to do if you miss class): syllabus
   - **Due dates**: course schedule in the online manual + announcement email 
   - **Exam dates**: course schedule in the online manual + announcement email 
-  - **Homework & Quiz policies**: [STAT 312 HW Assignment & Quiz policies ](https://docs.google.com/document/d/10uit5Ei_a8cuqM8pVsNkqBOny6KRLkjTkLocBhI7nFA/edit?usp=sharing)
+  - **Homework & Quiz policies**: [STAT 312 HW Assignment & Quiz policies ](https://docs.google.com/document/d/11RZo2vHRYw2MZRCxP-YvTf-eIwi1feEVEKNcJfl5VJU/edit?usp=sharing)
 
 
 ## Thriving in STAT 312
@@ -197,9 +204,11 @@ Actively participate in the class & take ownership of your learning. PLEASE: Don
 ## Flexibility
 
 
-- **Missed Class**: Regular attendance & active participation are strongly encouraged and expected. In my experience, students who attend STAT classes consistently tend to finish the course with a deeper understanding of the material, greater satisfaction with their learning, and stronger academic performance.
-- **Homework Assignments & Quiz**: Please *carefully* go through all the sections from [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/10uit5Ei_a8cuqM8pVsNkqBOny6KRLkjTkLocBhI7nFA/edit?usp=sharing) doc.
-- **Exams**: No revisions. Additional flexibility will be provided in rare extenuating circumstances, upon discussion. Exceptions must be discussed with me (not assumed) early on (not after the fact). 
+- **Missed Class**: Regular attendance & active participation are strongly encouraged and expected. In my experience, students who attend STAT classes consistently tend to finish the course with a deeper understanding of the material, greater satisfaction with their learning, and stronger academic performance. 
+
+- **Homework Assignments & Quiz**: Please *carefully* go through all the sections from [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/11RZo2vHRYw2MZRCxP-YvTf-eIwi1feEVEKNcJfl5VJU/edit?usp=sharing) doc.
+
+- **Exams**: No revisions. 
 
 ::: {.callout-tip title="🤝 **PLEASE REACH OUT WHEN YOU NEED HELP.**"}
 :::
@@ -219,11 +228,11 @@ Actively participate in the class & take ownership of your learning. PLEASE: Don
 
 ## Artificial Intelligence (AI)
 
-Read the Use of AI sub-section from [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/10uit5Ei_a8cuqM8pVsNkqBOny6KRLkjTkLocBhI7nFA/edit?usp=sharing) doc. 
+Read the Use of AI sub-section from [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/11RZo2vHRYw2MZRCxP-YvTf-eIwi1feEVEKNcJfl5VJU/edit?usp=sharing) doc. 
 
 
 ## Community & Academic Integrity
-Read the Academic integrity policies from [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/10uit5Ei_a8cuqM8pVsNkqBOny6KRLkjTkLocBhI7nFA/edit?usp=sharing).
+Read the Academic integrity policies from [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/11RZo2vHRYw2MZRCxP-YvTf-eIwi1feEVEKNcJfl5VJU/edit?usp=sharing).
 
 
 <br><br><br><br>
@@ -254,9 +263,9 @@ Engagement is important to your own learning & to fostering a supportive learnin
   - I strongly recommend creating a folder named **STAT 312** on your device and organizing the handouts into separate folders for each unit (e.g., `Unit 01`, `Unit 02`, etc.).
 
 - **Class activities**
-  - On selected class days, we will complete short in-class activities. Students who are present and participate in these activities will receive activity points, and those points will be added to as a separate quiz score (for example, Quiz A). 
+  - On selected (random) class days, we will complete short in-class activities - it could be even answering questions! Students who are present and participate in these activities will receive activity points, and those points will be added to as a class participation score. 
   -  If you are unable to attend a class, please send me an email before class begins with your section number (see the syllabus for the section number, if you are unsure). If that happens to be a day when we complete a Class Activity, you may otherwise miss the opportunity to earn those activity points.
-  - Please note that requests regarding missed Class Activity points cannot be processed unless your section number is included in the email. Requests submitted after the class has ended will also not be processed.
+  - **Please note that requests regarding missed Class Activity points cannot be processed unless your section number is included in the email. Requests submitted after the class has ended will also not be processed.**
   
   
 - **Outside class:**
@@ -269,6 +278,7 @@ Engagement is important to your own learning & to fostering a supportive learnin
 ## (2) Practice Problems (PP) {-}
 
 Complete the **Practice Problems (PP)** before attempting the HW assignments. Working through the PP alongside the lecture notes and class materials will deepen your understanding of the core concepts and help you feel more confident when tackling homework problems. Consistent practice will also make your exam preparation easier and more effective.
+**You do not need to submit the PP, the solutions will be posted on Canvas.**
 
 There are two types of Practice Problems:
 
@@ -289,12 +299,12 @@ Complete the Required Practice Problems first, and then use the Supplemental Pra
 
 ## (3) Quizzes
 
-Each quiz assesses your general understanding of the topics covered during the corresponding unit. Detailed directions and policies are here: [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/10uit5Ei_a8cuqM8pVsNkqBOny6KRLkjTkLocBhI7nFA/edit?usp=sharing).
+Each quiz assesses your general understanding of the topics covered during the corresponding unit. Detailed directions and policies are here: [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/11RZo2vHRYw2MZRCxP-YvTf-eIwi1feEVEKNcJfl5VJU/edit?usp=sharing).
 
 
 ## (3) HW Assignments
 
-In the HW assignments, you will practice and explore the course material in more depth. Detailed directions and policies are here: [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/10uit5Ei_a8cuqM8pVsNkqBOny6KRLkjTkLocBhI7nFA/edit?usp=sharing).
+In the HW assignments, you will practice and explore the course material in more depth. Detailed directions and policies are here: [STAT 312 HW Assignment & Quiz policies](https://docs.google.com/document/d/11RZo2vHRYw2MZRCxP-YvTf-eIwi1feEVEKNcJfl5VJU/edit?usp=sharing).
 
 
 
@@ -323,7 +333,7 @@ Your course engagement, collaboration, preparation, practice, and application wi
   - **Final Exam:** Students may use one sheet of paper with writing on **both sides**.
   - Formula sheets may be handwritten or typed. However, screenshots, copied formula sheets, or formula sheets shared among students are not permitted.
   - Students must prepare their own formula sheets, as creating them is an important part of the exam preparation process.
-  - **Formula sheets may need to be submitted along with the exam answer papers. Read the Exam instruction if it needs to be submitted.**
+  - **Formula sheets need to be submitted along with the exam answer papers.**
 
 - Some topics in Exam 01 will be automatically be part of Exam 02 topic.
 - The final exam is comprehensive, covering material from the entire course.
@@ -331,8 +341,8 @@ Your course engagement, collaboration, preparation, practice, and application wi
 **Make-Up Exam Policy (Midterm Exams Only):**
 
 - Make-up exams will be permitted only in cases of **serious illness or other documented emergencies**, subject to the instructor's approval.
-- Students who cannot attend a scheduled midterm exam must **notify the instructor at least 12 hours before the exam** and provide appropriate supporting documentation.
-- If a sudden illness or unforeseen emergency prevents advance notification, students must contact the instructor as soon as reasonably possible.
+- Students who cannot attend a scheduled midterm exam must **notify the instructor at least 12 hours before the exam** and provide appropriate supporting documentation. Requests submitted after this deadline will not be accommodated, except notified by the dean.
+- If a sudden illness or unforeseen emergency prevents advance notification, students must contact the 4-year advisor and instructor as soon as reasonably possible.
 - An approved make-up exam must be completed **within three days of the originally scheduled exam date**.
 - Students are responsible for coordinating with the instructor and, when applicable, OATS to complete the make-up exam within the designated period.
 - **Failure to complete the make-up exam within the three-day window will result in a score of zero (0)**, unless an exception is approved by the instructor or required under university policy.
@@ -340,8 +350,8 @@ Your course engagement, collaboration, preparation, practice, and application wi
 **Final Exam Policy:**
 
 - Students must take the final exam at the officially scheduled date and time.
-- **No make-up final exam will be offered under the standard course policy.**
-- **Failure to attend the final exam will result in a score of zero (0)**, except notified from the dean of school.
+- **No make-up final exam will be offered under the standard course policy, except notified by the dean.**
+- **Failure to attend the final exam will result in a score of zero (0)**.
 
 **Important:** Approval of a make-up exam is not automatic/guaranteed. If approved, students are expected to follow all exam policies and communicate any concerns to the instructor promptly.
 
@@ -360,10 +370,12 @@ Your course engagement, collaboration, preparation, practice, and application wi
 
 ### Course Percentage
 
+5%  Class Participation +
+10% Quizzes + 
 20% HW Assignments +  
-10% Quizzes +  
-40% Midterm Exams (20% each) +  
-30% Final Exam (Comprehensive)
+20% Midterm Exam 1 +
+20% Midterm Exam 2 +
+25% Final Exam 
 
 :::
 
@@ -458,23 +470,65 @@ I also ask that you check in with me as soon as possible if:
 - Something about the class is not working for you
 :::
 
-::: {.callout-note title="💡 Tips from Past Students!"}
-Here are some comments from previous students in my **Engineering Statistics** class that may help you succeed in STAT 312 as well!
+::: {.callout-note collapse="true" title="💡 What to Expect & Tips from Past Students!"}
 
-- Pay attention to the class lectures, and take notes. Makes the entire class 10x easier.
-- Go to the office hours. He is a really kind professor, and will help so much during the course...getting to know professor Billah is just a joy and can make the course so much more fun, not to mention he will definitely make your day.
-- Class is easy to follow along, content is easy to follow, homework and quiz help prepare you for the exam. 
-- Discussion forum on canvas will help you to secure maximum points, don't hesitate to ask questions there; also if you know the answer, let others know as well!
-- I liked the way the class was setup as a whole. The discussions were helpful. 
-- Discussions were helpful to see that you had a similar understanding as your classmates.
-- My advice would be to attend office hours! Dr Bill gives great feedback. The meetings are short too, so no need to worry about allocating a significant amount of time. 
-- Personally, this was my favorite class of the semester. More as how accessible the assignments and lectures were. I could re-watch lectures and with the required discussion forum, I was able to get help by others in the class if I didn't get the right answer, or faced a problem.
-- The announcement emails to keep students on track as well as other call outs were nice throughout the semester. I think overall, work and requirements were well done and distributed.
-- Continue with the discussion posts because they made problems easier to solve and when you get the same answer as another student in the class, you feel more confident in yourself.
-- I really liked the handouts and the notes that you had us take to better understand the material. Hearing different things from other classes, it seemed like this class was the most prepared and I knew and could explain more topics better than other students in other classes. The live lecture videos of the class were great too to go back and review certain things if I was confused. Overall the class was great!
-- Thank you for teaching the course! I like how organized your lecture notes were. They were easy to read and allowed me to easily copy them down for my own reference. You were also very great to talk with and were enthusiastic about the course. Please keep that incredible attitude, as students will appreciate that very much! 
-- I like how you tell us what the material is with very detailed information. Then, we jump to exercises to further understand the concept. I personally have found that you bring a lot of life into the subject matter by giving funny but relevant examples and problems to solve in class. I enjoyed the way that you taught the subject matter and you were knowledgeable enough to answer questions that students had. I recommend keeping playing music at the beginning of class especially because I personally feel more interested in the class because of it and I think others do too. 
-- I think my experience in this class was so good because of the high level of engagement with students. The class was made fun and the material was applicable. Notes were very neat and well organized, which also helped to make learning the material a lot easier. The pace of the course was perfect too in order to really learn the first time without always having to look back at the Huskycast. Again, I liked the personal interaction with the class a lot, it made me want to come to class more than out of pure obligation. Thank you for a great semester!
+Wondering what it's like to take this course? Here are some comments from my former students that may give you an idea of what to expect and how to make the most of your experience in STAT 312!
+
+**🎓 Overall Learning Experience**
+
+- "Bill is one of the best professors I have had. It is rare to find a professor at this university that is both an excellent professor and a great person. The course is extremely organized and had all the resources that you may need to succeed. I have never had a professor so dedicated to giving resources to students to ensure that they receive the grade they want and also learn the content."
+
+- "I enjoyed the instructor's ability to create an engaging class environment while also covering the material. I felt he cared about his students and wanted us to succeed, which motivated me throughout the course."
+
+- "Professor Billah was very fun and kind, and made learning what may have otherwise been a difficult topic much easier to digest. I don't care much for statistics but he made it enjoyable anyways."
+
+- "I thought the pace of the course was very reasonable, and we covered a lot of important content. The material I learned in this course gave me a better understanding of the common statistical analyses used in biomedical/biological research."
+
+**📚 Teaching Style and Classroom Engagement**
+
+- "I appreciated the way he structured the class and taught lectures. Being able to follow along as he took notes and solved problems was helpful."
+
+- "He is very clear on what we need to know, and he is very organized with his course materials. I also like how he does guided notes, which makes the material a lot more clear."
+
+- "I think that the teaching was very good, discussing the definitions and concepts first before and then going through examples to ensure that we understood those concepts."
+
+- "I liked how we were asked to work in groups on problems. This helped me not only meet more of my classmates, but also helped me understand the material in a new and better way. I also liked how Dr. Billah solved each problem for us to watch, making it easier to solve on our own afterward."
+
+- "I thoroughly enjoyed this class and appreciated the way class time was used. Dr. Bill was always willing to help and answer questions and kept the class engaged during lectures. I appreciated the handouts and liked the pace of the course."
+
+**💻 Course Resources, Organization, and Communication**
+
+- "Professor Bill was a very kind professor and obviously puts a ton of work into this class. His course website is an incredibly valuable resource that I used every single week to study or figure out exactly what work needed to be done."
+
+- "I felt that Dr. Billah did an excellent job at promoting equity in terms of access to course resources and ample practice."
+
+- "The professor was very good at teaching. I was especially surprised by how clear he communicated information about the course. He would send reminders on what will be covered in each class with materiel, explicitly tell what is scheduled, notify about upcoming exams."
+
+**📝 Homework, Quizzes, Grading, and Exam Preparation**
+
+- "I found the homework assignments and quizzes very helpful for assessing whether I was understanding the material throughout the course. The homework assignments were also very helpful in preparing for the exams. The exams were fair and always captured the key concepts from the units covered."
+
+- "I also appreciated the structure of the homeworks; the progression of questions supported gradual learning of the topics which I feel is a very important detail that was executed well by Dr. Billah."
+
+- "The grading was very fair in the class, from homework and exams, as there was a lot of constructive feedback that helped me understand what I did wrong and how to fix it."
+
+**🙋 Student Support, Accessibility, and Feedback**
+
+- "Dr. Billah genuinely wants his students to succeed and works to give them the tools to do so. I like his teaching method of writing notes and then swapping to practice examples. He takes student feedback well and is easy to approach for advice when you are struggling in the course."
+
+- "Dr. Billah was very accommodating with students and was excited for us to learn. He always made sure to leave room for questions at the end of class, and was very timely with grading and email responses."
+
+- "I believe Dr. Billah is an extremely passionate teacher who cares for the wellbeing of his students just as much as their education and learning in this course. He teaches well and is very accommodating of schedule conflicts or any other issues that may arise. He makes a relatively difficult course easy to understand and apply widely past just the coursework."
+
+- "Pay attention to the class lectures, and take notes. Makes the entire class 10x easier."
+
+- "My advice would be to attend office hours! Dr Bill gives great feedback. The meetings are short too, so no need to worry about allocating a significant amount of time."
+
+- "It was clear that he genuinely cared about his student's performance as well as their actual understanding of course content."
+
+
+
+*Selected anonymous excerpts from Fall 2026 STAT 312 course evaluations.*
 
 :::
 
